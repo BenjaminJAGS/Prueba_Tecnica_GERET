@@ -9,11 +9,10 @@ def get_connection():
         database="geret_antenas"
     )
 
-def get_antenas_activas():
-    conn = get_connection()
+def get_antenas_activas(conn):
     cursor = conn.cursor(dictionary=True)
     cursor.execute("SELECT * FROM antenas WHERE estado='Activa'")
     result = cursor.fetchall()
     cursor.close()
-    conn.close()
     return result
+
