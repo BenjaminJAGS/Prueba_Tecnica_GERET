@@ -1,7 +1,4 @@
-import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from model.db import get_connection, get_antenas_activas
 from loguru import logger
 
@@ -9,10 +6,7 @@ from loguru import logger
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 logs_dir = os.path.join(BASE_DIR, "logs")
 os.makedirs(logs_dir, exist_ok=True)
-log_file = os.path.join(logs_dir, "antenas.log")
-
-logger.add(log_file, rotation="1 week", retention="1 month", level="INFO")
-
+logger.add(os.path.join(logs_dir, "antenas.log"), rotation="1 week", retention="1 month", level="INFO")
 
 def ejecutar_proceso():
     logger.info("=== Inicio del proceso ===")
