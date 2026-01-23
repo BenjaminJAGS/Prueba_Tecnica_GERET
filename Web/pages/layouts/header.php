@@ -17,8 +17,8 @@ if (!isset($_SESSION['user'])) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/Prueba_Tecnica_GERET/Web/assets/css/style.css">
-
-    <script src="/Prueba_Tecnica_GERET/Web/app/scripts/logout.js" defer></script>
+    
+    
 </head>
 
 <body>
@@ -27,7 +27,7 @@ if (!isset($_SESSION['user'])) {
         GERET | Bienvenido <?= htmlspecialchars($_SESSION['user']) ?>
     </span>
 
-    <a href="/Prueba_Tecnica_GERET/Web/pages/logout.php"
+    <a href="pages/logout.php"
         class="btn btn-outline-light btn-sm">
         Cerrar sesión
     </a>

@@ -1,0 +1,21 @@
+td.text-center {
+    text-align: center;
+}
+
+.alerta-notificacion {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 9999;
+}
+.alerta-notificacion.show {
+    opacity: 1;
+    transform: translateY(0);
+}

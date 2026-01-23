@@ -4,14 +4,15 @@ Proyecto de prueba técnica que combina un **sistema web en PHP** con un **scrip
 
 ---
 
-## Tecnologías utilizadas
+## Tecnologías Requeridas
 
 - **PHP** (mysqli)  
-- **MySQL** (XAMPP recomendado para correr el proyecto fácilmente)  
+- **MySQL**   
 - **HTML5**  
 - **JavaScript**  
 - **Bootstrap**  
-- **Python 3**  
+- **Python 3** 
+- **Apache**
 ---
 
 ## Librerías utilizadas:
@@ -22,17 +23,18 @@ pip install schedule
 
 
 
-1. Clonar el repositorio dentro de la carpeta de XAMPP:
-
-    **C:\xampp\htdocs**
+1. descarga el proyecto y Descarga el proyecto
+Copia la carpeta en el htdocs o  del servidor web Apache.
 
 2. Importar la base de datos usando phpMyAdmin con el archivo **schema.sql** que se encuentra al inicio del proyecto.
 
-3. Instalar las librerías de Python necesarias en la carpeta del proyecto **xampp\htdocs\Prueba_Tecnica_GERET>**
+3. Instalar las librerías de Python necesarias en la carpeta del proyecto 
 
     **pip install -r requirements.txt**
 
 4. Abrir el navegador y acceder al proyecto:
+
+    CREDENCIALES: user:admin pass: admin123
 
     (http://localhost/Prueba_Tecnica_GERET/Web/)
 

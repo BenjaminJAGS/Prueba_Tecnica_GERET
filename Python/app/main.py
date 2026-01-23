@@ -16,7 +16,7 @@ def ejecutar_proceso():
         logger.info("Conexión a la base de datos exitosa")
 
         antenas = get_antenas_activas(conn)
-        logger.info("Consulta ejecutada: SELECT * FROM antenas WHERE estado='Activa'")
+        logger.info("Consulta ejecutada: SELECT FROM antenas WHERE estado='Activa'")
         logger.info(f"Se encontraron {len(antenas)} antenas activas")
 
         for a in antenas:
