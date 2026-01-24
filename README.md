@@ -17,9 +17,9 @@ Proyecto de prueba técnica que combina un **sistema web en PHP** con un **scrip
 
 ## Librerías utilizadas:
 
-pip install mysql-connector-python
-pip install loguru
-pip install schedule
+- pip install mysql-connector-python
+- pip install loguru
+- pip install schedule
 
 
 
