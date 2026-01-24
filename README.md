@@ -23,8 +23,7 @@ pip install schedule
 
 
 
-1. descarga el proyecto y Descarga el proyecto
-Copia la carpeta en el htdocs o  del servidor web Apache.
+1. Descarga el proyecto Copia la carpeta en el htdocs o  del servidor web Apache.
 
 2. Importar la base de datos usando phpMyAdmin con el archivo **schema.sql** que se encuentra al inicio del proyecto.
 
