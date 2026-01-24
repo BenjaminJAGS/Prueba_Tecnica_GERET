@@ -21,15 +21,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const id = btn.dataset.id;
             const estadoActual = btn.dataset.estado;
 
-            // Confirmación de cambio de estado
             if(!confirm("¿Seguro que quieres cambiar el estado?")) return;
 
-            // Enviar petición al servidor usando fetch
+            // Enviar petición al servidor para actualizar el estado
             try {
                 const resp = await fetch(`app/scripts/update_estado.php?id=${id}&estado=${estadoActual === 'Activa' ? 'Inactiva' : 'Activa'}`);
                 const data = await resp.text(); 
 
-                // Actualizar badge y botón al instante
+                // Actualizar botón al instante sin recargar
                 const badge = fila.querySelector(".badge");
                 if(estadoActual === 'Activa') {
                     badge.textContent = "Inactiva";

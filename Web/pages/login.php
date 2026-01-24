@@ -4,6 +4,7 @@ require_once __DIR__ . '/../app/functions/auth.php';
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    # Llamar a la función login definida en auth.php
     if (login($_POST['username'], $_POST['password'])) {
         $_SESSION['user'] = $_POST['username'];
         header("Location: ../index.php");
@@ -19,11 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Login | GERET</title>
-
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- CSS propio -->
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body class="bg-light d-flex align-items-center justify-content-center vh-100">

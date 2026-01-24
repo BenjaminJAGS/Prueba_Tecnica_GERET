@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../models/db.php';
 
+# Función para validar el login de un usuario mediante username y password contra la base de datos.
 function login($username, $password)
 {
     global $conn;

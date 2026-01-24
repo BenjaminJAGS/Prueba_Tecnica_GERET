@@ -19,3 +19,26 @@ td.text-center {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Redondear bordes de la tabla completa */
+.table-rounded {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+/* Redondear solo la parte superior de la tabla */
+.table-rounded-top th:first-child {
+    border-top-left-radius: 0.5rem;
+}
+.table-rounded-top th:last-child {
+    border-top-right-radius: 0.5rem;
+}
+
+/* Redondear solo la parte inferior de la tabla */
+.table-rounded-bottom td:first-child {
+    border-bottom-left-radius: 0.5rem;
+}
+.table-rounded-bottom td:last-child {
+    border-bottom-right-radius: 0.5rem;
+}

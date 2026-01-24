@@ -7,11 +7,11 @@ import schedule
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
+# Se importa la función que contiene la lógica principal del proceso
 from app.main import ejecutar_proceso
-
 print("Scheduler iniciado (Ctrl+C para detener)")
 
-#schedule.every(1).minutes.do(ejecutar_proceso)
+# Se programa la ejecución de 'ejecutar_proceso' cada x segundos.
 schedule.every(10).seconds.do(ejecutar_proceso)
 
 while True:
