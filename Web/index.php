@@ -81,8 +81,8 @@ $antenas = getAntenas();
     </div>
 </div>
 
-<!-- Script que maneja la interacción de los botones -->
+<!-- Script que maneja la interacción de los filtros -->
 <script src="/Prueba_Tecnica_GERET/Web/assets/js/main.js"></script>
-
+<script src="/Prueba_Tecnica_GERET/Web/assets/js/index.js"></script>
 
 <?php require_once __DIR__ . '/pages/layouts/footer.php'; ?>

@@ -20,6 +20,27 @@ td.text-center {
     transform: translateY(0);
 }
 
+/* Footer negro fijo al fondo */
+footer.footer {
+    background-color: #000; /* negro */
+    color: #fff;           /* texto blanco */
+    position: relative;     /* si quieres que se quede al final del contenido */
+    width: 100%;
+    bottom: 0;
+}
+
+/* Para que siempre quede abajo aunque el contenido sea corto */
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; /* ocupa el espacio restante */
+}
+
+
 /* Redondear bordes de la tabla completa */
 .table-rounded {
     border-collapse: separate !important;
@@ -65,3 +86,15 @@ td.text-center {
     animation: login-slide 1s ease-in forwards; /* duración 1s, forwards para mantener posición final */
 }
 
+/* Inicialmente las filas estarán ocultas y desplazadas hacia abajo */
+.table tbody tr {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+/* Clase para activar la animación */
+.table tbody tr.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
