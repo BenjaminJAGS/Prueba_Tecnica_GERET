@@ -86,14 +86,20 @@ main {
     animation: login-slide 1s ease-in forwards; /* duración 1s, forwards para mantener posición final */
 }
 
-/* Inicialmente las filas estarán ocultas y desplazadas hacia abajo */
+/* Por defecto, filas visibles si JS está desactivado */
 .table tbody tr {
-    opacity: 0;
-    transform: translateY(20px);
+    opacity: 1;
+    transform: translateY(0);
     transition: all 0.5s ease;
 }
 
-/* Clase para activar la animación */
+/* Solo aplicar animación si JS agrega la clase 'animate' */
+.table tbody tr.animate {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Cuando JS activa la animación */
 .table tbody tr.visible {
     opacity: 1;
     transform: translateY(0);
