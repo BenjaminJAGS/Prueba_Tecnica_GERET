@@ -1,3 +1,4 @@
+//Script para filtrar en listado de antenas
 document.addEventListener("DOMContentLoaded", () => {
 
     const filtroId     = document.getElementById("filtro-id");
@@ -36,3 +37,5 @@ document.addEventListener("DOMContentLoaded", () => {
     filtroIp.addEventListener("input", filtrar);
     filtroEstado.addEventListener("change", filtrar);
 });
+
+

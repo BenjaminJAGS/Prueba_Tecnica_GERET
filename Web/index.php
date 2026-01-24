@@ -60,7 +60,8 @@ $antenas = getAntenas();
                         </td>
                         <td>
                         <!-- Botón para cambiar el estado de la antena -->
-                        <form action="app/scripts/update_estado.php" method="POST" style="display:inline;">
+                        <form action="app/scripts/update_estado.php" method="POST" style="display:inline;"
+                            onsubmit="return confirm('¿Seguro que deseas cambiar el estado de esta antena?');">
                             <input type="hidden" name="id" value="<?= $a['id'] ?>">
                             <input type="hidden" name="estado" value="<?= $a['estado'] === 'Activa' ? 'Inactiva' : 'Activa' ?>">
 
@@ -69,6 +70,7 @@ $antenas = getAntenas();
                                 <?= $a['estado'] === 'Activa' ? 'Desactivar' : 'Activar' ?>
                             </button>
                         </form>
+
 
                         </td>
                     </tr>

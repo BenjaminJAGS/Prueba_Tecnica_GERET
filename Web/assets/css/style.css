@@ -42,3 +42,26 @@ td.text-center {
 .table-rounded-bottom td:last-child {
     border-bottom-right-radius: 0.5rem;
 }
+
+/* Contenedor del login centrado */
+.login-container {
+    position: relative;
+}
+
+/* Animación de login exitoso */
+@keyframes login-slide {
+    0% {
+        transform: translateX(0); /* posición inicial */
+    }
+    20% {
+        transform: translateX(45px); /* pequeño empujón a la derecha */
+    }
+    100% {
+        transform: translateX(-200vw); /* dispara hacia la izquierda hasta salir de la pantalla */
+    }
+}
+
+.login-success {
+    animation: login-slide 1s ease-in forwards; /* duración 1s, forwards para mantener posición final */
+}
+
