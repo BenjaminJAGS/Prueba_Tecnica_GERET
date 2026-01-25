@@ -194,12 +194,12 @@ Una vez iniciado el servidor web:
 <<<<<<< HEAD
 
 =======
->>>>>>> e6473cb18d9e3e7886ca8fafcb9faf4df228f340
+
 *   **Credenciales por defecto**:
     *   **Usuario**: `admin`
     *   **Contraseña**: `admin123`
 
-<<<<<<< HEAD
+
     **http://localhost/Prueba_Tecnica_GERET/Web/pages/login.php**
     (ruta en caso de tener problemas con localhost)
 
