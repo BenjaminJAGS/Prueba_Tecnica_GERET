@@ -1,40 +1,4 @@
-<?php
-session_start();
-require_once __DIR__ . '/../app/functions/auth.php';
-
-$error = null;
-
-// Detectar si es AJAX
-$isAjax = isset($_POST['ajax']);
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $success = login($_POST['username'], $_POST['password']);
-    if ($success) {
-        $_SESSION['user'] = $_POST['username'];
-        
-        if ($isAjax) {
-            // Respuesta JSON para JS
-            header('Content-Type: application/json');
-            echo json_encode(['success' => true]);
-            exit;
-        } else {
-            // Submit normal → redirigir inmediatamente
-            header("Location: ../index.php");
-            exit;
-        }
-    } else {
-        if ($isAjax) {
-            header('Content-Type: application/json');
-            echo json_encode(['success' => false]);
-            exit;
-        } else {
-            $error = "Usuario o contraseña incorrecta";
-        }
-    }
-}
-
-?>
-
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -48,11 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="card shadow login-container" id="login-container" style="width: 350px;">
         <div class="card-body">
             <h4 class="text-center mb-4">Acceso al Sistema</h4>
-
             <div id="error-msg" class="alert alert-danger text-center d-none"></div>
 
-            <form id="login-form" method="POST" action="login.php">
-
+            <form id="login-form" method="POST" action="../app/scripts/login_process.php">
                 <div class="mb-3">
                     <label class="form-label">Usuario</label>
                     <input type="text" name="username" class="form-control" required>
@@ -63,9 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="password" name="password" class="form-control" required>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">
-                    Ingresar
-                </button>
+                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
             </form>
         </div>
     </div>

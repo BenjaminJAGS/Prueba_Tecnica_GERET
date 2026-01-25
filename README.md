@@ -1,50 +1,143 @@
-# Prueba Técnica GERET
+# Manual de Instalación - Prueba Técnica GERET
 
-Proyecto de prueba técnica que combina un **sistema web en PHP** con un **script automatizado en Python** para gestión de antenas.
+Este documento detalla los pasos para configurar y ejecutar el proyecto, incluyendo la aplicación web en PHP y los scripts de automatización en Python.
+
+## 1. Requisitos Previos
+
+*   **Servidor Web**: Apache, Nginx o PHP Built-in Server.
+*   **Lenguaje**: PHP 8.0 o superior (con extensión `mysqli` habilitada).
+*   **Base de Datos**: MySQL 5.7 o superior / MariaDB.
+*   **Python**: 3.x (para los scripts de backend).
+*   **Gestor de Paquetes**: `pip` (Python) y `composer` (opcional para PHP).
 
 ---
 
-## Tecnologías Requeridas
+## 2. Configuración de Base de Datos (MySQL)
 
-- **PHP** (mysqli)  
-- **MySQL**   
-- **HTML5**  
-- **JavaScript**  
-- **Bootstrap**  
-- **Python 3** 
-- **Apache**
+### Paso 1: Instalación de MySQL
+Si aún no tienes MySQL instalado en tu sistema:
+
+**En macOS (Homebrew):**
+```bash
+brew install mysql
+brew services start mysql
+```
+
+**En Ubuntu/Debian:**
+```bash
+sudo apt update
+sudo apt install mysql-server
+sudo systemctl start mysql
+```
+
+**En Windows (XAMPP):**
+*   Descarga e instala [XAMPP](https://www.apachefriends.org/).
+*   Inicia el módulo "MySQL" desde el panel de control.
+
+### Paso 2: Importación del Esquema
+El proyecto incluye un archivo `schema.sql` en la raíz que crea la base de datos `geret_antenas` y las tablas necesarias.
+
+1.  Abre una terminal en la raíz del proyecto.
+2.  Ejecuta el siguiente comando para importar la base de datos:
+
+```bash
+mysql -u root -p < schema.sql
+```
+*(Nota: Si tu usuario root no tiene contraseña configurada, simplemente presiona Enter cuando te pida el password, o usa el comando sin `-p`).*
+
+### Paso 3: Verificación de la Instalación
+Para asegurarte de que la base de datos se instaló correctamente:
+
+1.  Ingresa a la consola de MySQL:
+    ```bash
+    mysql -u root -p
+    ```
+2.  Ejecuta las siguientes consultas SQL para verificar las tablas y datos:
+    ```sql
+    USE geret_antenas;
+    
+    -- Verificar que existen las tablas
+    SHOW TABLES; 
+    
+    -- Verificar que existen datos de prueba
+    SELECT * FROM antenas;
+    ```
+    *Deberías ver una tablas con antenas como 'ANT-001', 'ANT-002'.*
+
 ---
 
-## Librerías utilizadas:
+## 3. Configuración de la Aplicación Web (PHP)
 
-- pip install mysql-connector-python
-- pip install loguru
-- pip install schedule
+### Opción A: Servidor Interno de PHP (Rápido y Recomendado para Desarrollo)
+Esta es la forma más sencilla de probar la aplicación sin instalar Apache completo.
+
+1.  Abre una terminal en la raíz del proyecto.
+2.  Ejecuta el siguiente comando para iniciar el servidor apuntando a la carpeta `Web`:
+    ```bash
+    php -S localhost:8000 -t Web
+    ```
+3.  Abre tu navegador y ve a: [http://localhost:8000](http://localhost:8000)
+
+### Opción B: Servidor Apache (Producción / XAMPP)
+Si prefieres usar un servidor web tradicional como Apache:
+
+1.  **Instalación de Apache**:
+    *   **Linux**: `sudo apt install apache2`
+    *   **Windows**: Viene incluido en XAMPP.
+
+2.  **Despliegue**:
+    *   Copia la carpeta del proyecto a tu directorio web público (ej. `/var/www/html` o `C:\xampp\htdocs`).
+    
+3.  **Configuración**:
+    *   Asegúrate de que el servidor web tenga permisos de lectura sobre los archivos.
+    *   Si accedes a través de una subcarpeta (ej. `localhost/Prueba_Tecnica_GERET/Web`), verifica que las rutas en el código sean correctas.
+    *   **Recomendación**: Configura un *VirtualHost* que apunte `DocumentRoot` directamente a la carpeta `/Web` del proyecto para evitar problemas de rutas.
+
+---
+
+## 4. Acceso al Sistema
+
+Una vez iniciado el servidor web:
+
+*   **URL de Login**: `http://localhost:8000` (o la URL de tu Apache).
+
+*   **Credenciales por defecto**:
+    *   **Usuario**: `admin`
+    *   **Contraseña**: `admin123`
+
+    **http://localhost/Prueba_Tecnica_GERET/Web/pages/login.php**
+    (ruta en caso de tener problemas con localhost)
+
+---
+
+## 5. Configuración de Scripts Python
+
+Para ejecutar los procesos automatizados que registran el estado de las antenas:
+
+1.  **Preparar entorno virtual**:
+    ```bash
+    python3 -m venv venv
+    source venv/bin/activate  # En Windows: venv\Scripts\activate
+    ```
+
+2.  **Instalar dependencias**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+3.  **Ejecutar el Scheduler**:
+    Este script se ejecutará en bucle registrando datos cada cierto tiempo.
+    ```bash
+    # Desde MAC asegúrate de estar en la raíz del proyecto 
+    export PYTHONPATH=$PYTHONPATH:$(pwd)/Python
+    python3 Python/scripts/auto_log.py
+   
+    # Si usas windows puedes ejecutar el codigo desde \Prueba_Tecnica_GERET\Python\scripts\
+
+        python auto_log.py # Codigo de activacion de log 
+    ```
+    
 
 
-
-1. Descarga el proyecto Copia la carpeta en el htdocs o  del servidor web Apache.
-
-2. Importar la base de datos usando phpMyAdmin con el archivo **schema.sql** que se encuentra al inicio del proyecto.
-
-3. Instalar las librerías de Python necesarias en la carpeta del proyecto 
-
-    **pip install -r requirements.txt**
-
-4. Abrir el navegador y acceder al proyecto:
-
-    CREDENCIALES: user:admin pass: admin123
-
-    (http://localhost/Prueba_Tecnica_GERET/Web/)
-
-
-PARA EL SCRIPT AUTOMATIZADO
-
-1. Abrir una terminal y entrar a la carpeta de scripts "Prueba_Tecnica_GERET\Python\scripts" Y ejecutar:
-
-    **python auto_log.py**
-
-2. Para detener el proceso, usar  **Ctrl + C.**
-
-    El script ejecuta periódicamente la función de logging de antenas y guarda la información en archivos de log configurados en la carpeta logs.
-
+4.  **Verificar Logs**:
+    Revisa el archivo `Python/logs/antenas.log` para ver los registros generados.

@@ -8,11 +8,11 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
 
         const formData = new FormData(form);
-        formData.append('ajax', '1'); // Indica que es petición AJAX
 
-        fetch("login.php", {
+        fetch("../app/scripts/login_process.php", {
             method: "POST",
-            body: formData
+            body: formData,
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
         })
         .then(res => res.json())
         .then(data => {
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 container.classList.add("login-success");
                 setTimeout(() => {
                     window.location.href = "../index.php";
-                }, 800); //tiempo de animación
+                }, 800);
             } else {
                 errorMsg.textContent = "Usuario o contraseña incorrecta";
                 errorMsg.classList.remove("d-none");

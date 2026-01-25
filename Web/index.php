@@ -1,7 +1,6 @@
 <?php
 $title = 'Listado de Antenas';
 require_once __DIR__ . '/pages/layouts/header.php';
-
 require_once __DIR__ . '/app/models/AntenaModel.php';
 $antenas = getAntenas();
 ?>
