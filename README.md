@@ -158,7 +158,7 @@ Para asegurarte de que la base de datos se instaló correctamente:
 
 ## 3. Configuración de la Aplicación Web (PHP)
 
->>>>>>> e6473cb18d9e3e7886ca8fafcb9faf4df228f340
+
 ### Opción A: Servidor Interno de PHP (Rápido y Recomendado para Desarrollo)
 Esta es la forma más sencilla de probar la aplicación sin instalar Apache completo.
 
