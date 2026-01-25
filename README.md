@@ -204,7 +204,7 @@ Una vez iniciado el servidor web:
     (ruta en caso de tener problemas con localhost)
 
 =======
->>>>>>> e6473cb18d9e3e7886ca8fafcb9faf4df228f340
+
 ---
 
 ## 5. Configuración de Scripts Python
