@@ -89,7 +89,6 @@ Para asegurarte de que la base de datos se instaló correctamente:
 
 - mysql-connector-python
 - loguru
-- schedule
 ---
 
 ## 1. Requisitos Previos
