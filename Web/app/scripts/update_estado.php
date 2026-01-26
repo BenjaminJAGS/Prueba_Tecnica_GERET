@@ -6,7 +6,8 @@ if (!isset($_SESSION['user'])) {
 }
 
 require_once __DIR__ . '/../models/db.php';
-require_once __DIR__ . '/../models/AntenaModel.php';
+require_once __DIR__ . '/../functions/antena_functions.php';
+
 
 $id     = $_POST['id']     ?? $_GET['id']     ?? null;
 $estado = $_POST['estado'] ?? $_GET['estado'] ?? null;

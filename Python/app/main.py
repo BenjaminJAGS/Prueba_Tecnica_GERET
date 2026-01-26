@@ -2,15 +2,11 @@ import os
 from loguru import logger
 from model.db import get_connection, get_antenas_activas
 
-# -----------------------------------------------------------
 # Configuración de logs
-# -----------------------------------------------------------
-# Se define la carpeta base del proyecto y la carpeta de logs.
-# Se asegura que exista la carpeta "logs" y se configura loguru
-# para rotar los logs cada semana y mantenerlos por un mes.
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 logs_dir = os.path.join(BASE_DIR, "logs")
 os.makedirs(logs_dir, exist_ok=True)
+# para rotar los logs cada semana y mantenerlos por un mes.
 logger.add(os.path.join(logs_dir, "antenas.log"), rotation="1 week", retention="1 month", level="INFO")
 
 # Función principal: ejecutar_proceso
